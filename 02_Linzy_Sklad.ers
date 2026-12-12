@@ -1,0 +1,39 @@
+CREATE TABLE Склад (
+    КодСклада INT NOT NULL,
+    Название VARCHAR(160) NOT NULL,
+    Адрес VARCHAR(255) NOT NULL,
+    CONSTRAINT ПКСклад PRIMARY KEY (КодСклада)
+);
+
+CREATE TABLE Поставщик (
+    КодПоставщика INT NOT NULL,
+    Наименование VARCHAR(160) NOT NULL,
+    CONSTRAINT ПКПоставщик PRIMARY KEY (КодПоставщика)
+);
+
+CREATE TABLE Материал (
+    КодМатериала INT NOT NULL,
+    Название VARCHAR(160) NOT NULL,
+    ДатаПоставки DATETIME NULL,
+    КодСклада INT NOT NULL,
+    КодПоставщика INT NOT NULL,
+    CONSTRAINT ПКМатериал PRIMARY KEY (КодМатериала)
+);
+
+CREATE TABLE СотрудникСклада (
+    КодСотрудника INT NOT NULL,
+    ФИО VARCHAR(160) NOT NULL,
+    Должность VARCHAR(120) NOT NULL,
+    КодСклада INT NOT NULL,
+    CONSTRAINT ПКСотрудникСклада PRIMARY KEY (КодСотрудника)
+);
+
+CREATE UNIQUE INDEX ИндексСклад ON Склад (КодСклада);
+
+CREATE UNIQUE INDEX ИндексПоставщик ON Поставщик (КодПоставщика);
+
+ALTER TABLE Материал ADD CONSTRAINT СвязьМатериалСклад FOREIGN KEY (КодСклада) REFERENCES Склад (КодСклада);
+
+ALTER TABLE Материал ADD CONSTRAINT СвязьМатериалПоставщик FOREIGN KEY (КодПоставщика) REFERENCES Поставщик (КодПоставщика);
+
+ALTER TABLE СотрудникСклада ADD CONSTRAINT СвязьСотрудникСкладаСклад FOREIGN KEY (КодСклада) REFERENCES Склад (КодСклада);

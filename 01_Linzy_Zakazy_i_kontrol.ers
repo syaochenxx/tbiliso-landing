@@ -1,0 +1,56 @@
+CREATE TABLE Клиент (
+    КодКлиента INT NOT NULL,
+    ФИО VARCHAR(160) NOT NULL,
+    Контакт VARCHAR(160) NULL,
+    CONSTRAINT ПККлиент PRIMARY KEY (КодКлиента)
+);
+
+CREATE TABLE Заказ (
+    НомерЗаказа INT NOT NULL,
+    КодКлиента INT NOT NULL,
+    ДатаЗаказа DATETIME NOT NULL,
+    СтатусЗаказа VARCHAR(80) NOT NULL,
+    CONSTRAINT ПКЗаказ PRIMARY KEY (НомерЗаказа)
+);
+
+CREATE TABLE ТипЛинзы (
+    КодТипа INT NOT NULL,
+    Материал VARCHAR(100) NOT NULL,
+    ВидПокрытия VARCHAR(100) NULL,
+    CONSTRAINT ПКТипЛинзы PRIMARY KEY (КодТипа)
+);
+
+CREATE TABLE ПартияЛинз (
+    НомерПартии INT NOT NULL,
+    НомерЗаказа INT NOT NULL,
+    КодТипа INT NOT NULL,
+    Количество INT NOT NULL,
+    СтатусПартии VARCHAR(80) NOT NULL,
+    ОптическиеПараметры VARCHAR(255) NOT NULL,
+    ДатаВыпуска DATETIME NULL,
+    CONSTRAINT ПКПартияЛинз PRIMARY KEY (НомерПартии)
+);
+
+CREATE TABLE ПроверкаКачества (
+    КодПроверки INT NOT NULL,
+    НомерПартии INT NOT NULL,
+    ДатаПроверки DATETIME NOT NULL,
+    Результат VARCHAR(255) NOT NULL,
+    CONSTRAINT ПКПроверкаКачества PRIMARY KEY (КодПроверки)
+);
+
+CREATE UNIQUE INDEX ИндексКлиент ON Клиент (КодКлиента);
+
+CREATE UNIQUE INDEX ИндексЗаказ ON Заказ (НомерЗаказа);
+
+CREATE UNIQUE INDEX ИндексТипЛинзы ON ТипЛинзы (КодТипа);
+
+CREATE UNIQUE INDEX ИндексПартияЛинз ON ПартияЛинз (НомерПартии);
+
+ALTER TABLE Заказ ADD CONSTRAINT СвязьЗаказКлиент FOREIGN KEY (КодКлиента) REFERENCES Клиент (КодКлиента);
+
+ALTER TABLE ПартияЛинз ADD CONSTRAINT СвязьПартияЛинзЗаказ FOREIGN KEY (НомерЗаказа) REFERENCES Заказ (НомерЗаказа);
+
+ALTER TABLE ПартияЛинз ADD CONSTRAINT СвязьПартияЛинзТипЛинзы FOREIGN KEY (КодТипа) REFERENCES ТипЛинзы (КодТипа);
+
+ALTER TABLE ПроверкаКачества ADD CONSTRAINT СвязьПроверкаКачестваПартияЛинз FOREIGN KEY (НомерПартии) REFERENCES ПартияЛинз (НомерПартии);
